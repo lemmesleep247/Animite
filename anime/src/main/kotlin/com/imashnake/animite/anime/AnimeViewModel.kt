@@ -30,7 +30,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.toLocalDateTime
 import org.jetbrains.compose.resources.StringResource
 import javax.inject.Inject
@@ -47,7 +47,7 @@ class AnimeViewModel @Inject constructor(
 
     private val now = savedStateHandle.getStateFlow(
         key = NOW,
-        initialValue = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault())
+        initialValue = Clock.System.now().toLocalDateTime(TimeZoneContext.System.currentTimeZone())
     )
     private val refreshTrigger = MutableSharedFlow<Unit>()
 
@@ -160,17 +160,15 @@ class AnimeViewModel @Inject constructor(
         upcomingMediaNextSeason,
         allTimePopular,
         newlyAdded,
+        ::listOf
+    )
+
+    val orderedLists = combine(
+        lists,
         preferencesRepository.animeListsIndices,
-    ) { trendingNow, popularThisSeason, upcomingNextSeason, allTimePopular, newlyAdded, indices ->
+    ) { lists, indices ->
         indices?.toMutableList().orEmpty().mapNotNull {
-            when (it.toInt()) {
-                1 -> trendingNow
-                2 -> popularThisSeason
-                3 -> upcomingNextSeason
-                4 -> allTimePopular
-                5 -> newlyAdded
-                else -> null
-            }
+            lists.getOrNull(it.toInt() - 1)
         }
     }.stateIn(
         scope = viewModelScope,

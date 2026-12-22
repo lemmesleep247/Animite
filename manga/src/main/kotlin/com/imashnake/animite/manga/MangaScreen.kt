@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.plus
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
@@ -60,7 +59,6 @@ import com.imashnake.animite.navigation.SharedContentKey.Component.Page
 import org.jetbrains.compose.resources.stringResource
 import com.imashnake.animite.navigation.R as navigationR
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 @Suppress("LongMethod")
 fun MangaScreen(
@@ -209,19 +207,21 @@ private fun MangaRow(
                 tag = null,
                 label = media.title,
                 onClick = { onItemClicked(media) },
-                modifier = Modifier.sharedBounds(
-                    sharedContentState = rememberSharedContentState(
-                        SharedContentKey(
-                            id = media.id,
-                            source = index.toString(),
-                            sharedComponents = Card to Page,
-                        )
+                modifier = Modifier
+                    .animateItem()
+                    .sharedBounds(
+                        sharedContentState = rememberSharedContentState(
+                            SharedContentKey(
+                                id = media.id,
+                                source = index.toString(),
+                                sharedComponents = Card to Page,
+                            )
+                        ),
+                        animatedVisibilityScope = animatedVisibilityScope,
+                        enter = fadeIn(tween(500)),
+                        exit = fadeOut(tween(500)),
+                        resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds,
                     ),
-                    animatedVisibilityScope = animatedVisibilityScope,
-                    enter = fadeIn(tween(500)),
-                    exit = fadeOut(tween(500)),
-                    resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds,
-                ),
                 imageModifier = Modifier.sharedBounds(
                     rememberSharedContentState(
                         SharedContentKey(

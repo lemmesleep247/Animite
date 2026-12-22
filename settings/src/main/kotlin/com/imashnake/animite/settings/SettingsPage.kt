@@ -43,8 +43,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material3.ButtonGroupDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.LocalMinimumInteractiveComponentSize
@@ -110,6 +108,7 @@ import com.materialkolor.ktx.darken
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.serialization.Serializable
+import com.imashnake.animite.media.R as mediaR
 
 private const val DISCORD_URL = "https://discord.gg/HEB7duYdqe"
 private const val GITHUB_URL = "https://github.com/imashnake0/Animite/"
@@ -118,7 +117,6 @@ private const val SYSTEM_DAY_PART = "SYSTEM"
 private const val ANIMITE = "Animite"
 
 // TODO: What a hodgepodge, do something.
-@OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsPage(
     versionName: String,
@@ -803,14 +801,14 @@ fun SettingsPage(
                                                         when(format) {
                                                             ScoreFormat.POINT_5 -> {
                                                                 Icon(
-                                                                    imageVector = ImageVector.vectorResource(R.drawable.star),
+                                                                    imageVector = ImageVector.vectorResource(mediaR.drawable.star),
                                                                     contentDescription = null,
                                                                     modifier = Modifier.size(16.dp).padding(bottom = 1.dp),
                                                                 )
                                                             }
                                                             ScoreFormat.POINT_3 -> {
                                                                 Icon(
-                                                                    imageVector = ImageVector.vectorResource(R.drawable.smile),
+                                                                    imageVector = ImageVector.vectorResource(mediaR.drawable.smile),
                                                                     contentDescription = null,
                                                                     modifier = Modifier.size(16.dp).padding(bottom = 1.dp),
                                                                 )
@@ -1022,10 +1020,6 @@ private fun Items(
     }
 }
 
-@OptIn(
-    ExperimentalMaterial3ExpressiveApi::class,
-    ExperimentalMaterial3Api::class
-)
 @Composable
 private fun HorizontalItem(
     item: Pair<Int, Item>,
@@ -1080,7 +1074,6 @@ private fun HorizontalItem(
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun VerticalItem(
     item: Pair<Int, Item>,
@@ -1133,7 +1126,6 @@ private fun VerticalItem(
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun AboutItem(
     isDarkMode: Boolean,
@@ -1291,7 +1283,6 @@ private fun AboutItem(
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun PrivacyPolicyItem(
     isDarkMode: Boolean,
@@ -1346,7 +1337,6 @@ private fun PrivacyPolicyItem(
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Preview(
     showBackground = true,
     backgroundColor = 0xFFE0E4ED
